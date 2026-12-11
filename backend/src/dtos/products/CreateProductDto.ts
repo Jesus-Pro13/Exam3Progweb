@@ -32,14 +32,14 @@ export class CreateProductDTO{
             throw new Error('price should be greater that 0');
         }
         if (!stock || typeof stock !=='number') {
-            throw new Error('price is required');
+            throw new Error('stock is required');
         }
         if (stock<0) {
-            throw new Error('price should be greater that 0');
+            throw new Error('stock should be greater that 0');
         }
         
 
-        return new CreateProductDTO(name, description, price, stock, imageUrl)
+        return new CreateProductDTO(name, description, price, stock, imageUrl as string)
     }
 
     
