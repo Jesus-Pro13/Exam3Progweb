@@ -8,6 +8,9 @@ export interface ICategory extends Model {
   id: number;
   name: string;
   description: string;
+   isActive: boolean,
+    createdAt: Date,
+    updatedAt: Date
 }
 
 const Category = sequelize.define<ICategory>(
@@ -27,7 +30,12 @@ const Category = sequelize.define<ICategory>(
       type: DataTypes.STRING,
       allowNull: false,
     },
-  },
+    isActive: {
+            type: DataTypes.BOOLEAN,
+            defaultValue: true,
+        },
+    },
+    { timestamps: true },
 );
 
 export default Category;

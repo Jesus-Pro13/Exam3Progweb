@@ -16,7 +16,7 @@ export class CreateCategoryDTO{
 
         const {name, description} = obj as Record<string, unknown>;
 
-        if (!name || typeof name !=='string' || !name.trim() || (name.length>=1 && name.length <=255)) {
+        if (!name || typeof name !=='string' || !name.trim() || (name.length<1 || name.length >255)) {
             throw new Error('name is required');
         }
         if (!description || typeof description !=='string' || !description.trim()) {
