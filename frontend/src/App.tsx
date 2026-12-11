@@ -92,7 +92,7 @@ function App() {
         {!isLoading && !hasError && categoriesResponse && (
           categoriesResponse.data.length > 0
             ? (
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(25px,1fr))] gap-4">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(85px,1fr))] gap-4">
                 {categoriesResponse.data.map((category) => (
                   <CategoryList key={category.id} category={category} />
                 ))}

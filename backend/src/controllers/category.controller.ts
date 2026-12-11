@@ -6,6 +6,7 @@ export class CategoryController{
 
     public async createCategory(req: Request, res: Response) {
         try{
+          
             const category = await Category.create(req.body);
             const categoryDTO = CreateCategoryDTO.create(category);
             if (!categoryDTO) {
